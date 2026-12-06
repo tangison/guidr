@@ -1,3 +1,5 @@
+import fs from 'fs'
+import path from 'path'
 import { PrismaClient } from '@prisma/client'
 import { SEED_DESTINATIONS, SEED_OPERATORS } from '../../prisma/seed-data'
 import { SEED_EXPERIENCES } from '../../prisma/seed-experiences'
@@ -425,21 +427,46 @@ function createMockPrisma(): PrismaClient {
   }) as unknown as PrismaClient
 }
 
+function resolveSqliteReady(): boolean {
+  const url = process.env.DATABASE_URL
+  if (!url) return false
+  if (!url.startsWith('file:')) return true
+
+  try {
+    const rawPath = url.slice(5).split('?')[0]
+    const targetPath = path.isAbsolute(rawPath)
+      ? rawPath
+      : path.resolve(process.cwd(), rawPath)
+
+    if (fs.existsSync(targetPath)) return true
+
+    const bundled = path.join(process.cwd(), 'db', 'custom.db')
+    if (fs.existsSync(bundled)) {
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true })
+      fs.copyFileSync(bundled, targetPath)
+      return fs.existsSync(targetPath)
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
 let db: PrismaClient
-if (process.env.DATABASE_URL) {
+if (resolveSqliteReady()) {
   try {
     db =
       globalForPrisma.prisma ??
       new PrismaClient({
-        log: ['query'],
+        log: process.env.NODE_ENV === 'production' ? ['error'] : ['query'],
       })
     if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
   } catch {
-    console.warn('[AI Studio] Database not connected — using mock')
+    console.warn('[Guidr] Database connection failed, falling back to seeded store')
     db = createMockPrisma()
   }
 } else {
-  console.warn('[AI Studio] Database not connected — using mock')
+  console.warn('[Guidr] SQLite file unavailable in runtime, using seeded store')
   db = createMockPrisma()
 }
 

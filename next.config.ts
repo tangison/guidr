@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   // Standalone output is for the sandbox / self-hosted runtime. Vercel
   // builds with its own serverless runtime and must not use standalone.
   ...(isVercel ? {} : { output: "standalone" as const }),
+  outputFileTracingIncludes: {
+    "/**": ["./db/custom.db"],
+  },
   async redirects() {
     return [
       { source: "/legal/terms", destination: "/terms", permanent: true },
