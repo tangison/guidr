@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Check, Loader2 } from "lucide-react";
 
-export function WaitlistForm() {
+export function WaitlistForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [email, setEmail] = React.useState("");
   const [state, setState] = React.useState<"idle" | "loading" | "done" | "error">(
     "idle"
@@ -35,17 +35,21 @@ export function WaitlistForm() {
   if (state === "done") {
     return (
       <p
-        className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3 text-[15px] text-white"
+        className={`flex items-center gap-2.5 rounded-xl px-4 py-3.5 text-body ${
+          tone === "dark"
+            ? "bg-white/10 text-paper"
+            : "bg-paper border border-line text-ink"
+        }`}
         role="status"
       >
-        <Check className="h-5 w-5 text-white" aria-hidden="true" />
-        You are on the list. We will message you the day it ships.
+        <Check className="h-4 w-4 text-orange shrink-0" aria-hidden="true" />
+        You are on the list. We will message you the day the app ships.
       </p>
     );
   }
 
   return (
-    <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
+    <form onSubmit={submit} className="relative flex w-full max-w-md flex-col gap-2.5 sm:flex-row">
       <label className="flex-1">
         <span className="sr-only">Email address</span>
         <input
@@ -63,22 +67,32 @@ export function WaitlistForm() {
           placeholder="you@example.com"
           aria-describedby={state === "error" ? "waitlist-error" : undefined}
           aria-invalid={state === "error"}
-          className="h-12 w-full rounded-full bg-white border border-transparent px-5 text-[15px] text-ink placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-white"
+          className={`h-12 w-full rounded-xl px-4 text-body focus:outline-none focus:ring-2 focus:ring-orange ${
+            tone === "dark"
+              ? "bg-paper border border-transparent text-ink placeholder:text-ink-500"
+              : "bg-paper border border-line-strong text-ink placeholder:text-ink-500"
+          }`}
         />
       </label>
       <button
         type="submit"
         disabled={state === "loading"}
-        className="btn btn-primary btn-lg btn-on-dark"
+        className={`btn btn-lg ${tone === "dark" ? "btn-white btn-on-dark" : "btn-primary"}`}
       >
-        {state === "loading" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        Join the waitlist
+        {state === "loading" ? (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <span className="btn-pip" aria-hidden="true" />
+        )}
+        Join waitlist
       </button>
       {state === "error" && (
         <p
           id="waitlist-error"
           role="alert"
-          className="text-[13px] text-white/80 sm:absolute sm:-bottom-6"
+          className={`text-meta sm:absolute sm:-bottom-6 ${
+            tone === "dark" ? "text-paper/80" : "text-danger"
+          }`}
         >
           That email does not look right. Try again?
         </p>

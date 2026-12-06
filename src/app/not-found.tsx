@@ -5,46 +5,49 @@ import { WhatsAppButton } from "@/components/site/whatsapp-button";
 
 export default function NotFound() {
   return (
-    <div className="bg-bone-50">
+    <div className="bg-paper">
       <div className="mx-auto flex max-w-[720px] flex-col items-center px-5 py-24 text-center lg:py-32">
-        <FootprintTrail className="h-9" color="var(--line-strong)" />
-        <p className="eyebrow mt-8 text-terracotta-700">404</p>
-        <h1 className="mt-2 text-[32px] leading-[38px] sm:text-[44px] sm:leading-[50px] font-bold tracking-[-0.02em] text-ink">
+        <FootprintTrail className="h-9" color="var(--orange)" />
+        <h1 className="font-display mt-8 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-ink">
           The trail ends here.
         </h1>
-        <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-ink-700">
+        <p className="mt-4 max-w-[46ch] text-body text-ink-700">
           This page does not exist, or it wandered off like everything else
-          in the desert. The map below gets you back on track.
+          in the desert. Search below to get back on track.
         </p>
-        <form action="/experiences" method="get" role="search" aria-label="Search experiences" className="mt-8 flex w-full max-w-md gap-2.5">
-          <label className="flex h-12 flex-1 items-center gap-2.5 rounded-md border border-line bg-white px-4 focus-within:border-terracotta-700 focus-within:ring-2 focus-within:ring-terracotta-50">
+        <form
+          action="/experiences"
+          method="get"
+          role="search"
+          aria-label="Search experiences"
+          className="mt-8 flex w-full max-w-md gap-2.5"
+        >
+          <label className="flex h-12 flex-1 items-center gap-2.5 rounded-xl border border-line bg-sheet px-4 focus-within:border-ink focus-within:ring-2 focus-within:ring-orange/25">
             <Search className="h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
             <span className="sr-only">Search experiences</span>
             <input
               type="search"
               name="q"
               placeholder="Search experiences…"
-              className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-500 focus:outline-none"
+              className="w-full bg-transparent text-body text-ink placeholder:text-ink-500 focus:outline-none"
             />
           </label>
-          <button
-            type="submit"
-            className="h-12 rounded-md bg-terracotta px-6 text-[15px] font-semibold text-white transition-colors hover:bg-terracotta-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700"
-          >
+          <button type="submit" className="btn btn-primary btn-lg">
+            <span className="btn-pip" aria-hidden="true" />
             Search
           </button>
         </form>
-        <div className="mt-12 flex flex-wrap justify-center gap-2.5">
+        <div className="mt-10 flex flex-wrap justify-center gap-5 text-meta">
           {[
             { href: "/destinations", label: "Destinations" },
             { href: "/experiences", label: "All experiences" },
-            { href: "/planner", label: "AI planner" },
+            { href: "/planner", label: "Trip planner" },
             { href: "/how-it-works", label: "How it works" },
           ].map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="btn btn-outline btn-md !font-medium"
+              className="font-medium text-ink-700 underline underline-offset-4 hover:text-ink"
             >
               {l.label}
             </Link>

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { MessageCircle, Instagram, Facebook } from "lucide-react";
-import { GuidrLockup, FootprintTrail } from "@/components/site/logo";
-import { WHATSAPP_NUMBER, waLink } from "@/lib/whatsapp";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { GuidrLockup } from "@/components/site/logo";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -15,17 +15,17 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     ],
   },
   {
-    title: "Guidr",
+    title: "Platform",
     links: [
       { href: "/how-it-works", label: "How it works" },
-      { href: "/planner", label: "AI trip planner" },
+      { href: "/planner", label: "Trip planner" },
       { href: "/for-operators", label: "For operators" },
       { href: "/about", label: "About" },
       { href: "/brand", label: "Brand" },
     ],
   },
   {
-    title: "Legal",
+    title: "Policies",
     links: [
       { href: "/terms", label: "Terms of use" },
       { href: "/privacy-policy", label: "Privacy policy" },
@@ -37,66 +37,63 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-ink text-white">
-      <div className="mx-auto max-w-[1200px] px-5 lg:px-8 py-16 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="mt-auto bg-[#08080A] text-[#F6F4EF] border-t border-white/10">
+      <div className="mx-auto max-w-[1360px] px-6 lg:px-10 py-20 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
             <GuidrLockup
-              className="h-14 w-auto"
-              color="#FFFFFF"
-              accent="#E0673A"
+              className="h-11 w-auto"
+              color="#F6F4EF"
+              accent="#FF661A"
             />
-            <FootprintTrail
-              className="my-7 h-9"
-              color="var(--mustard)"
-            />
-            <p className="text-[15px] leading-relaxed text-white/70">
-              The friendly local alternative to global booking sites. Curated
-              Namibian operators, honest prices, and a WhatsApp message away
-              from your next guide.
+            <p className="mt-6 text-body text-[#F6F4EF]/75">
+              Guided tours and expeditions across Namibia, run directly by local
+              operators at published rates.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-5 text-meta font-medium">
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                   "Hi Guidr, I have a question about a tour."
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-icon btn-on-dark h-11 w-11 bg-white/10 !text-white/80 hover:!bg-white/20 hover:!text-white" 
-                aria-label="Chat with Guidr on WhatsApp"
+                className="inline-flex items-center gap-1 text-[#F6F4EF] hover:text-[#FF661A] transition-colors"
               >
-                <MessageCircle className="h-5 w-5" />
+                WhatsApp
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href="https://instagram.com/getguidr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-icon btn-on-dark h-11 w-11 bg-white/10 !text-white/80 hover:!bg-white/20 hover:!text-white"
-                aria-label="Guidr on Instagram"
+                className="inline-flex items-center gap-1 text-[#F6F4EF]/75 hover:text-[#F6F4EF] transition-colors"
               >
-                <Instagram className="h-5 w-5" />
+                Instagram
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href="https://facebook.com/getguidr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-icon btn-on-dark h-11 w-11 bg-white/10 !text-white/80 hover:!bg-white/20 hover:!text-white"
-                aria-label="Guidr on Facebook"
+                className="inline-flex items-center gap-1 text-[#F6F4EF]/75 hover:text-[#F6F4EF] transition-colors"
               >
-                <Facebook className="h-5 w-5" />
+                Facebook
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="eyebrow text-white/50 mb-5">{col.title}</h3>
-              <ul className="space-y-4">
+              <h3 className="text-meta font-semibold text-[#F6F4EF]/55 mb-5">
+                {col.title}
+              </h3>
+              <ul className="space-y-3.5">
                 {col.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-[15px] text-white/80 hover:text-white transition-colors underline-offset-4 hover:underline"
+                      className="text-meta text-[#F6F4EF]/80 hover:text-[#F6F4EF] transition-colors underline-offset-4 hover:underline"
                     >
                       {link.label}
                     </Link>
@@ -107,26 +104,36 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] text-white/55">
-            © {new Date().getFullYear()} Guidr. All rights reserved. Launching
-            at the coast: Swakopmund and Walvis Bay.
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-meta text-[#F6F4EF]/55">
+            © {new Date().getFullYear()} Guidr, Swakopmund and Walvis Bay, Namibia.
           </p>
-          <a
-            href="https://studio.tangison.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[13px] text-white/55 hover:text-white/80 transition-colors"
-          >
-            Made by Tangison Studio
-            <img
-              src="/brand/tangison-light-64.png"
-              alt="Tangison Studio"
-              width={54}
-              height={16}
-              className="opacity-80"
-            />
-          </a>
+          <div className="flex flex-wrap items-center gap-6">
+            <a
+              href="https://tangison.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-meta font-medium text-[#F6F4EF]/80 hover:text-[#FF661A] transition-colors underline-offset-4 hover:underline"
+            >
+              Back to tangison.com
+              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+            </a>
+            <a
+              href="https://tangison.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-meta text-[#F6F4EF]/55 hover:text-[#F6F4EF]/85 transition-colors"
+            >
+              Made by Tangison Studio
+              <img
+                src="/brand/tangison-light-64.png"
+                alt="Tangison Studio"
+                width={54}
+                height={16}
+                className="opacity-75"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

@@ -112,7 +112,7 @@ export function FootprintTrail({
  */
 export function GuidrWordmark({
   className = "",
-  accent = "#C4552D",
+  accent = "#FF7700",
   color = "currentColor",
   showFootprint = false,
 }: {
@@ -163,7 +163,7 @@ export function GuidrWordmark({
  */
 export function GuidrLockup({
   className = "",
-  accent = "#C4552D",
+  accent = "#FF7700",
   color = "currentColor",
 }: {
   className?: string;
@@ -183,7 +183,7 @@ export function GuidrLockup({
 /** Compact lockup for tight spaces (nav, footer). */
 export function GuidrMark({
   className = "",
-  accent = "#C4552D",
+  accent = "#FF7700",
   color = "currentColor",
 }: {
   className?: string;

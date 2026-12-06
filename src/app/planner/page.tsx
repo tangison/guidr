@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PlannerChat } from "@/components/site/planner-chat";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
-import { FootprintTrail } from "@/components/site/logo";
+import { ScrollRevealClip } from "@/components/site/scroll-choreography";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/planner" },
@@ -12,39 +13,37 @@ export const metadata: Metadata = {
 
 export default function PlannerPage() {
   return (
-    <div className="bg-bone">
-      <div className="mx-auto max-w-[1200px] px-5 lg:px-8 py-12 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div className="bg-paper">
+      <div className="mx-auto max-w-[1360px] px-5 lg:px-10 py-14 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.25fr] lg:gap-16">
           <div>
-            <p className="eyebrow text-terracotta-700">The Guidr planner</p>
-            <h1 className="mt-2 text-[32px] leading-[38px] sm:text-[52px] sm:leading-[58px] font-bold tracking-[-0.02em] text-ink">
+            <h1 className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.04] text-ink">
               A believable plan, not a brochure.
             </h1>
-            <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-ink-700">
-              Tell the planner your days, your people and your budget. It
-              answers with an itinerary made only of real catalogue
-              experiences at their listed prices, so a plan you like is a
-              plan you can actually book.
+            <p className="mt-5 max-w-[50ch] text-body text-ink-700">
+              Tell the planner your days, your people, and your budget. It
+              answers with an itinerary made only of real catalogue experiences
+              at their listed prices, so a plan you like is a plan you can
+              actually book.
             </p>
-            <FootprintTrail className="my-8 h-9" color="var(--sand)" />
-            <ul className="space-y-4">
+            <ul className="mt-8 divide-y divide-line border-y border-line">
               {[
                 {
                   title: "Honest data only",
-                  text: "The planner sees the same catalogue you do. If it names a price, it is the operator's listed price.",
+                  text: "The planner sees the same catalogue you do. If it names a price, it is the operator's listed rate in N$.",
                 },
                 {
                   title: "Cards, not promises",
-                  text: "Every recommendation arrives as a card you can open, inspect and request, with the guide's name on it.",
+                  text: "Every recommendation arrives as a listing card you can open, inspect, and request with the guide's name on it.",
                 },
                 {
                   title: "WhatsApp when you want a human",
                   text: "Any plan can be handed to us on WhatsApp. A person who knows the coast will read it with you.",
                 },
               ].map((f) => (
-                <li key={f.title}>
-                  <p className="text-[16px] font-semibold text-ink">{f.title}</p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-ink-700">
+                <li key={f.title} className="py-4">
+                  <p className="text-body font-semibold text-ink">{f.title}</p>
+                  <p className="mt-1 text-meta text-ink-700">
                     {f.text}
                   </p>
                 </li>
@@ -55,6 +54,35 @@ export default function PlannerPage() {
                 message="Hi Guidr, I'd like help planning my trip in Namibia."
                 size="lg"
               />
+            </div>
+
+            <div className="mt-10 grid grid-cols-3 gap-3">
+              {[
+                {
+                  src: "/images/generated/demo_living_desert_gecko_1796517599272.jpg",
+                  alt: "Namib palmato gecko resting on golden sand grains.",
+                },
+                {
+                  src: "/images/generated/demo_sandboarding_dune_1796517599843.jpg",
+                  alt: "Sandboarder descending a steep coastal Namib dune face.",
+                },
+                {
+                  src: "/images/generated/demo_sesriem_canyon_1796517599462.jpg",
+                  alt: "Hikers inside sunlit Sesriem Canyon slot cliffs.",
+                },
+              ].map((p, idx) => (
+                <ScrollRevealClip key={p.src} delay={idx * 0.08}>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  </div>
+                </ScrollRevealClip>
+              ))}
             </div>
           </div>
           <div>

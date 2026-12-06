@@ -34,7 +34,78 @@ The reply may reference the cards by name but must not quote prices that differ 
 
 CATALOGUE:`;
 
+function buildCatalogueFallback(
+  userQuery: string,
+  experiences: Awaited<ReturnType<typeof getAllExperiences>>
+) {
+  const q = userQuery.toLowerCase();
+  const regionKeywords = [
+    { match: ["swakopmund", "walvis", "coast", "lagoon", "kayak", "seal", "dolphin", "sandboard", "living desert"], slugs: ["swakopmund", "walvis-bay"] },
+    { match: ["sossusvlei", "deadvlei", "sesriem", "balloon", "dune"], slugs: ["sossusvlei"] },
+    { match: ["etosha", "safari", "wildlife", "elephant", "lion", "rhino"], slugs: ["etosha"] },
+    { match: ["damaraland", "twyfelfontein", "rock art", "spitzkoppe", "stargaz", "granite"], slugs: ["damaraland", "spitzkoppe"] },
+    { match: ["fish river", "canyon", "kolmanskop", "south"], slugs: ["fish-river"] },
+  ];
+
+  const matchedRegions = new Set<string>();
+  for (const rule of regionKeywords) {
+    if (rule.match.some((kw) => q.includes(kw))) {
+      for (const s of rule.slugs) matchedRegions.add(s);
+    }
+  }
+
+  let picked = experiences.filter((e) =>
+    matchedRegions.size > 0 ? matchedRegions.has(e.destinationSlug) : e.featured
+  );
+  if (picked.length < 3) {
+    picked = [...picked, ...experiences.filter((e) => !picked.includes(e))];
+  }
+
+  // Filter preference bias for active/photography queries
+  if (q.includes("photo") || q.includes("slow")) {
+    picked = [...picked].sort((a, b) => {
+      const aSlow = /balloon|stargazing|walk|art|catamaran/i.test(a.title) ? -1 : 0;
+      const bSlow = /balloon|stargazing|walk|art|catamaran/i.test(b.title) ? -1 : 0;
+      return aSlow - bSlow;
+    });
+  } else if (q.includes("active") || q.includes("quad") || q.includes("sandboard")) {
+    picked = [...picked].sort((a, b) => {
+      const aAct = /sandboard|quad|kayak|canyon/i.test(a.title) ? -1 : 0;
+      const bAct = /sandboard|quad|kayak|canyon/i.test(b.title) ? -1 : 0;
+      return aAct - bAct;
+    });
+  }
+
+  const topCards = picked.slice(0, 4);
+  const summaryLines = topCards
+    .map(
+      (e, idx) =>
+        `${idx + 1}. ${e.title} (${e.destination.name}, ${Math.round(e.durationMinutes / 60)}h, from N$ ${Math.round(e.priceMinor / 100)})`
+    )
+    .join(" ");
+
+  const reply = `Here is a route matched from Guidr's live departures at published operator rates. Start early for calm coastal water or dawn dune light, and send a WhatsApp request on any listing you want to lock in: ${summaryLines}`;
+
+  return {
+    reply,
+    cards: topCards.map((e) => ({
+      slug: e.slug,
+      title: e.title,
+      destination: e.destination.name,
+      durationMinutes: e.durationMinutes,
+      priceMinor: e.priceMinor,
+      currency: e.currency,
+      summary: e.summary,
+      heroImage: e.heroImage,
+      isDemo: e.isDemo,
+    })),
+  };
+}
+
 export async function POST(req: Request) {
+  let userText = "";
+  let experiences: Awaited<ReturnType<typeof getAllExperiences>> = [];
+
   try {
     const json = await req.json();
     const parsed = Body.safeParse(json);
@@ -45,11 +116,11 @@ export async function POST(req: Request) {
       );
     }
 
-    // Honest data only — the catalogue comes from the database.
-    const [context, experiences] = await Promise.all([
-      getPlannerContext(),
-      getAllExperiences(),
-    ]);
+    userText = parsed.data.messages[parsed.data.messages.length - 1]?.content ?? "";
+
+    // Honest data only: the catalogue comes from the database.
+    const context = await getPlannerContext();
+    experiences = await getAllExperiences();
     const bySlug = new Map(experiences.map((e) => [e.slug, e]));
 
     const catalogueText = context
@@ -100,8 +171,11 @@ export async function POST(req: Request) {
         }
       }
     } catch {
-      // Fall back to treating the whole output as plain reply text.
       cards = [];
+    }
+
+    if (!reply) {
+      return NextResponse.json(buildCatalogueFallback(userText, experiences));
     }
 
     const cardData = cards
@@ -120,13 +194,10 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ reply, cards: cardData });
   } catch (e) {
-    console.error("planner error", e);
-    // Scripted last resort — never leave the traveller without an answer.
-    return NextResponse.json({
-      reply:
-        "I could not reach the planner just now. Try again in a moment, or message us on WhatsApp and a human will help you plan the trip.",
-      cards: [],
-      fallback: true,
-    });
+    console.warn("planner falling back to catalogue matcher", e instanceof Error ? e.message : e);
+    if (!experiences.length) {
+      experiences = await getAllExperiences();
+    }
+    return NextResponse.json(buildCatalogueFallback(userText, experiences));
   }
 }

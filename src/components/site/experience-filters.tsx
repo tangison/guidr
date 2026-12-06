@@ -50,14 +50,14 @@ export function ExperienceFilters({
     params.get("q");
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <form
         onSubmit={submitSearch}
         role="search"
         aria-label="Search experiences"
-        className="flex gap-2.5"
+        className="flex flex-col gap-2.5 sm:flex-row"
       >
-        <label className="flex h-12 flex-1 items-center gap-2.5 rounded-full border border-line bg-white px-5 focus-within:border-terracotta-700 focus-within:ring-2 focus-within:ring-terracotta-50">
+        <label className="flex h-12 flex-1 items-center gap-2.5 rounded-xl border border-line bg-sheet px-4 focus-within:border-ink focus-within:ring-2 focus-within:ring-orange/25">
           <Search className="h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
           <span className="sr-only">Search experiences</span>
           <input
@@ -65,19 +65,17 @@ export function ExperienceFilters({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Dolphins, dunes, rock art…"
-            className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-500 focus:outline-none"
+            className="w-full bg-transparent text-body text-ink placeholder:text-ink-500 focus:outline-none"
           />
         </label>
-        <button
-          type="submit"
-          className="btn btn-primary btn-lg"
-        >
+        <button type="submit" className="btn btn-primary btn-lg">
+          <span className="btn-pip" aria-hidden="true" />
           Search
         </button>
       </form>
 
       <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center gap-1.5 text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+        <span className="inline-flex items-center gap-1.5 text-meta font-medium text-ink-500">
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           Filters
         </span>
@@ -87,7 +85,7 @@ export function ExperienceFilters({
           <select
             value={current.destination}
             onChange={(e) => update({ destination: e.target.value })}
-            className="h-10 cursor-pointer rounded-full border border-line bg-white px-4 pr-9 text-[14px] text-ink focus:outline-none focus:border-terracotta-700 focus:ring-2 focus:ring-terracotta-50"
+            className="h-10 cursor-pointer rounded-lg border border-line bg-sheet px-3.5 pr-8 text-meta text-ink focus:outline-none focus:border-ink"
           >
             <option value="all">All destinations</option>
             {destinations.map((d) => (
@@ -103,7 +101,7 @@ export function ExperienceFilters({
           <select
             value={current.sort}
             onChange={(e) => update({ sort: e.target.value })}
-            className="h-10 cursor-pointer rounded-full border border-line bg-white px-4 pr-9 text-[14px] text-ink focus:outline-none focus:border-terracotta-700 focus:ring-2 focus:ring-terracotta-50"
+            className="h-10 cursor-pointer rounded-lg border border-line bg-sheet px-3.5 pr-8 text-meta text-ink focus:outline-none focus:border-ink"
           >
             {SORTS.map((s) => (
               <option key={s.value} value={s.value}>
@@ -115,11 +113,12 @@ export function ExperienceFilters({
 
         {hasFilters && (
           <button
+            type="button"
             onClick={() => {
               setQ("");
               router.push(pathname, { scroll: false });
             }}
-            className="btn btn-ghost h-10 !px-4 !text-[14px] !font-medium !text-terracotta-700 hover:!bg-terracotta-50 hover:!text-terracotta-700"
+            className="inline-flex h-10 items-center gap-1.5 px-2 text-meta font-medium text-terracotta-700 hover:underline underline-offset-4"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Clear all
@@ -127,14 +126,19 @@ export function ExperienceFilters({
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2.5" role="group" aria-label="Categories">
+      <div
+        className="inline-flex flex-wrap gap-1 rounded-2xl border border-line bg-surface p-1"
+        role="group"
+        aria-label="Categories"
+      >
         <button
+          type="button"
           onClick={() => update({ category: "all" })}
           aria-pressed={current.category === "all"}
-          className={`inline-flex h-11 sm:h-9 items-center rounded-full px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700 ${
+          className={`inline-flex h-9 items-center rounded-xl px-4 text-meta font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange ${
             current.category === "all"
-              ? "bg-ink text-white"
-              : "bg-white text-ink-700 hover:bg-bone"
+              ? "bg-ink text-paper shadow-e1"
+              : "text-ink-700 hover:text-ink"
           }`}
         >
           All categories
@@ -142,12 +146,13 @@ export function ExperienceFilters({
         {Object.entries(CATEGORY_LABELS).map(([slug, label]) => (
           <button
             key={slug}
+            type="button"
             onClick={() => update({ category: slug })}
             aria-pressed={current.category === slug}
-            className={`inline-flex h-11 sm:h-9 items-center rounded-full px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700 ${
+            className={`inline-flex h-9 items-center rounded-xl px-4 text-meta font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange ${
               current.category === slug
-                ? "bg-ink text-white"
-                : "bg-white text-ink-700 hover:bg-bone"
+                ? "bg-ink text-paper shadow-e1"
+                : "text-ink-700 hover:text-ink"
             }`}
           >
             {label}

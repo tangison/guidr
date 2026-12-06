@@ -33,10 +33,21 @@ export function PlannerChat() {
   const [loading, setLoading] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
   const endRef = React.useRef<HTMLDivElement>(null);
+  const bootQueryRef = React.useRef(false);
 
   React.useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, loading]);
+
+  React.useEffect(() => {
+    if (bootQueryRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q && q.trim()) {
+      bootQueryRef.current = true;
+      void send(q.trim());
+    }
+  }, []);
 
   async function send(text: string) {
     const trimmed = text.trim();
@@ -75,29 +86,30 @@ export function PlannerChat() {
   }
 
   return (
-    <div className="flex min-h-[560px] flex-col rounded-xl border border-line bg-white overflow-hidden">
+    <div className="flex min-h-[560px] flex-col overflow-hidden rounded-2xl border border-line bg-sheet shadow-e1">
       <div
         className="custom-scroll flex-1 space-y-5 overflow-y-auto p-5 sm:p-7 lg:max-h-[560px]"
         aria-live="polite"
       >
         {messages.length === 0 && (
-          <div className="flex flex-col items-center py-10 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-terracotta-50">
-              <FootprintIcon className="h-8 w-auto" color="var(--terracotta)" />
+          <div className="flex flex-col items-center py-8 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink">
+              <FootprintIcon className="h-7 w-auto" color="var(--orange)" />
             </span>
-            <h2 className="mt-4 text-[20px] font-semibold text-ink">
+            <h2 className="font-display mt-5 text-heading text-ink">
               Where to, and for how long?
             </h2>
-            <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-ink-500">
+            <p className="mt-2 max-w-sm text-meta text-ink-500">
               The planner only recommends real catalogue experiences with
-              honest prices. Start with your dates, your people and your pace.
+              honest prices. Start with your dates, your people, and your pace.
             </p>
             <div className="mt-6 w-full max-w-md space-y-2.5">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
+                  type="button"
                   onClick={() => send(s)}
-                  className="w-full rounded-md border border-line bg-bone-50 px-4 py-3 text-left text-[14px] leading-relaxed text-ink-700 transition-colors hover:border-line-strong hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700"
+                  className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-left text-meta text-ink-700 transition-colors hover:border-line-strong hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                 >
                   {s}
                 </button>
@@ -109,17 +121,17 @@ export function PlannerChat() {
         {messages.map((m, i) =>
           m.role === "user" ? (
             <div key={i} className="flex justify-end">
-              <p className="max-w-[85%] rounded-lg rounded-br-sm bg-terracotta-50 px-4 py-3 text-[14px] leading-relaxed text-ink">
+              <p className="max-w-[85%] rounded-xl rounded-br-sm bg-terracotta-50 px-4 py-3 text-meta text-ink">
                 {m.content}
               </p>
             </div>
           ) : (
             <div key={i} className="space-y-3">
               <div className="flex gap-3">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink">
-                  <FootprintIcon className="h-5 w-auto" color="var(--mustard)" />
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink">
+                  <FootprintIcon className="h-4 w-auto" color="var(--orange)" />
                 </span>
-                <p className="max-w-[85%] rounded-lg rounded-bl-sm bg-bone-50 px-4 py-3 text-[14px] leading-relaxed whitespace-pre-wrap text-ink">
+                <p className="max-w-[85%] rounded-xl rounded-bl-sm bg-surface px-4 py-3 text-meta whitespace-pre-wrap text-ink">
                   {m.content}
                 </p>
               </div>
@@ -129,35 +141,31 @@ export function PlannerChat() {
                     <Link
                       key={card.slug}
                       href={`/experiences/${card.slug}`}
-                      className="group overflow-hidden rounded-lg border border-line bg-white transition-all hover:border-line-strong hover:shadow-e2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700"
+                      className="group overflow-hidden rounded-xl border border-line bg-paper transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-e2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                     >
-                      <div className="relative aspect-[16/10]">
+                      <div className="relative aspect-[16/10] bg-surface">
                         <Image
                           src={card.heroImage}
                           alt={card.summary}
                           fill
                           sizes="(max-width: 640px) 100vw, 300px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
-                        {card.isDemo && (
-                          <span className="absolute left-2.5 top-2.5 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-700">
-                            Demo
-                          </span>
-                        )}
                       </div>
                       <div className="p-3.5">
-                        <p className="eyebrow text-terracotta-700">
+                        <p className="text-meta font-medium text-terracotta-700">
                           {card.destination}
+                          {card.isDemo ? " · Demo" : ""}
                         </p>
-                        <p className="mt-1 line-clamp-2 text-[15px] font-semibold leading-snug text-ink">
+                        <p className="mt-1 line-clamp-2 text-body font-semibold leading-snug text-ink">
                           {card.title}
                         </p>
-                        <div className="mt-2 flex items-center justify-between text-[12px] text-ink-500">
+                        <div className="mt-2 flex items-center justify-between text-meta text-ink-500 tabular">
                           <span className="inline-flex items-center gap-1">
                             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                             {formatDuration(card.durationMinutes)}
                           </span>
-                          <span className="tabular font-semibold text-ink">
+                          <span className="font-semibold text-ink">
                             from N$ {Math.round(card.priceMinor / 100)}
                           </span>
                         </div>
@@ -172,8 +180,8 @@ export function PlannerChat() {
 
         {loading && (
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink">
-              <FootprintIcon className="h-5 w-auto" color="var(--mustard)" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink">
+              <FootprintIcon className="h-4 w-auto" color="var(--orange)" />
             </span>
             <span className="flex items-center gap-2 text-[14px] text-ink-500">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -183,7 +191,7 @@ export function PlannerChat() {
         )}
 
         {failed && (
-          <div className="rounded-md border border-line bg-terracotta-50 p-4 text-[14px] text-ink">
+          <div className="rounded-xl border border-line bg-terracotta-50 p-4 text-[14px] text-ink">
             <p className="font-medium">The planner is having a moment.</p>
             <p className="mt-1 text-ink-700">
               Try sending your message again. If it keeps failing, message us
@@ -199,7 +207,7 @@ export function PlannerChat() {
           e.preventDefault();
           send(input);
         }}
-        className="border-t border-line p-4 sm:p-5"
+        className="border-t border-line bg-paper p-4 sm:p-5"
       >
         <div className="flex items-end gap-2.5">
           <label className="flex-1">
@@ -215,7 +223,7 @@ export function PlannerChat() {
                 }
               }}
               placeholder="e.g. Three days at the coast in July, two adults, easy pace…"
-              className="custom-scroll w-full resize-none rounded-2xl border border-line bg-bone-50 px-5 py-3.5 text-[15px] text-ink placeholder:text-ink-500 focus:outline-none focus:border-terracotta-700 focus:ring-2 focus:ring-terracotta-50"
+              className="custom-scroll w-full resize-none rounded-xl border border-line bg-surface px-4 py-3 text-body text-ink placeholder:text-ink-500 focus:outline-none focus:border-ink focus:ring-2 focus:ring-orange/25"
             />
           </label>
           <button
@@ -235,7 +243,7 @@ export function PlannerChat() {
           <button
             type="button"
             onClick={() => setMessages([])}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-sm text-[13px] font-medium text-ink-500 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-sm text-meta font-medium text-ink-500 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Start over

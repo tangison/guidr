@@ -24,12 +24,6 @@ export const metadata: Metadata = {
 type Params = Promise<{ ref: string }>;
 type Search = Promise<{ sent?: string }>;
 
-/**
- * The normalized view the confirmation renders from. It comes from the
- * database normally, or from the short-lived receipt cookie set by the
- * server action when the write and the redirect land on different
- * serverless instances.
- */
 type BookingView = {
   ref: string;
   status: string;
@@ -103,43 +97,42 @@ export default async function BookingPage({
   const declined = ["declined", "expired", "cancelled"].includes(booking.status);
 
   return (
-    <div className="bg-bone-50">
-      <div className="mx-auto max-w-[900px] px-5 lg:px-8 py-12 lg:py-16">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-ink-500">
+    <div className="bg-paper">
+      <div className="mx-auto max-w-[960px] px-5 lg:px-10 py-14 lg:py-20">
+        <nav aria-label="Breadcrumb" className="text-meta text-ink-500">
           <ol className="flex items-center gap-1.5">
             <li>
-              <Link href="/experiences" className="hover:text-ink">
+              <Link href="/experiences" className="hover:text-ink underline-offset-2 hover:underline">
                 Experiences
               </Link>
             </li>
             <li aria-hidden="true">
               <ChevronRight className="h-3.5 w-3.5" />
             </li>
-            <li aria-current="page" className="font-medium text-ink">
+            <li aria-current="page" className="text-ink">
               Booking {booking.ref}
             </li>
           </ol>
         </nav>
 
         {sent && !declined && (
-          <div className="mt-6 flex items-start gap-4 rounded-xl border border-line bg-white p-6">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-terracotta-50">
-              <CheckCircle2 className="h-6 w-6 text-terracotta" aria-hidden="true" />
+          <div className="mt-6 flex items-start gap-4 rounded-2xl border border-line bg-sheet p-6">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-terracotta-50">
+              <CheckCircle2 className="h-6 w-6 text-terracotta-700" aria-hidden="true" />
             </span>
             <div>
-              <h1 className="text-[22px] font-bold text-ink">
+              <h1 className="font-display text-heading text-ink">
                 Your request is with the operator.
               </h1>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-ink-700">
+              <p className="mt-1.5 text-body text-ink-700">
                 {exp.operator.name} usually confirms within four hours in the
-                daytime, and always within 24 hours. We have emailed the
-                details to {booking.travellerEmail}. Keep this page for the
-                live status.
+                daytime, and always within 24 hours. We have emailed the details
+                to {booking.travellerEmail}. Keep this page for the live status.
               </p>
               {fromReceipt && (
-                <p className="mt-2 text-[13px] text-ink-500">
-                  This confirmation comes straight from your request; the
-                  live status catches up here shortly.
+                <p className="mt-2 text-meta text-ink-500">
+                  This confirmation comes straight from your request; the live
+                  status catches up here shortly.
                 </p>
               )}
             </div>
@@ -147,30 +140,33 @@ export default async function BookingPage({
         )}
 
         {declined && (
-          <div className="mt-6 rounded-xl border border-line bg-white p-6">
-            <h1 className="text-[22px] font-bold text-ink">
+          <div className="mt-6 rounded-2xl border border-line bg-sheet p-6">
+            <h1 className="font-display text-heading text-ink">
               This request did not go ahead.
             </h1>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-ink-700">
+            <p className="mt-1.5 text-body text-ink-700">
               {booking.status === "expired"
                 ? "The operator did not respond within 24 hours, so the request expired. Nothing was ever owed."
                 : booking.status === "cancelled"
                   ? "The booking was cancelled. Nothing further is owed."
                   : "The operator declined this request."}{" "}
-              Here are similar experiences, or ask on WhatsApp and we will
-              find you an alternative.
+              Here are similar experiences, or ask on WhatsApp and we will find
+              you an alternative.
             </p>
           </div>
         )}
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div className="min-w-0 space-y-8">
-            <section aria-labelledby="status" className="rounded-xl border border-line bg-white p-6 sm:p-8">
-              <h2 id="status" className="text-[20px] font-bold text-ink">
+            <section
+              aria-labelledby="status"
+              className="rounded-2xl border border-line bg-sheet p-6 sm:p-8"
+            >
+              <h2 id="status" className="text-body font-semibold text-ink">
                 Status
               </h2>
               {!declined && (
-                <p className="mt-1 text-[14px] text-ink-500">
+                <p className="mt-1 tabular text-meta text-ink-500">
                   Reference {booking.ref}
                 </p>
               )}
@@ -179,45 +175,59 @@ export default async function BookingPage({
                   const done = i < current;
                   const active = i === current;
                   return (
-                    <li key={step.key} className="relative flex gap-5 pb-8 last:pb-0">
+                    <li
+                      key={step.key}
+                      className="relative flex gap-5 pb-8 last:pb-0"
+                    >
                       {i < STEPS.length - 1 && (
                         <span
-                          className={`absolute left-[15px] top-9 bottom-0 w-px ${done ? "bg-success" : "bg-line"}`}
+                          className={`absolute left-[15px] top-9 bottom-0 w-px ${
+                            done ? "bg-success" : "bg-line"
+                          }`}
                           aria-hidden="true"
                         />
                       )}
                       <span
-                        className={`relative z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
+                        className={`relative z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                           done
                             ? "border-success bg-success/10"
                             : active
-                              ? "border-terracotta bg-terracotta-50"
-                              : "border-line bg-white"
+                              ? "border-orange bg-terracotta-50"
+                              : "border-line bg-paper"
                         }`}
                       >
                         {done ? (
-                          <CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />
+                          <CheckCircle2
+                            className="h-4 w-4 text-success"
+                            aria-hidden="true"
+                          />
                         ) : (
                           <FootprintIcon
                             className="h-4 w-auto"
-                            color={active ? "var(--terracotta)" : "var(--line-strong)"}
+                            color={
+                              active ? "var(--orange)" : "var(--line-strong)"
+                            }
                           />
                         )}
                       </span>
                       <div>
                         <p
-                          className={`text-[16px] font-semibold ${
-                            active ? "text-terracotta-700" : done ? "text-success" : "text-ink-500"
+                          className={`text-body font-semibold ${
+                            active
+                              ? "text-terracotta-700"
+                              : done
+                                ? "text-success"
+                                : "text-ink-500"
                           }`}
                         >
                           {step.label}
                           {active && (
-                            <span className="ml-2 rounded-full bg-terracotta-50 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide">
-                              current
+                            <span className="ml-2 text-meta font-medium text-terracotta-700">
+                              · Current
                             </span>
                           )}
                         </p>
-                        <p className="mt-0.5 text-[14px] leading-relaxed text-ink-700">
+                        <p className="mt-0.5 text-meta text-ink-700">
                           {step.hint}
                         </p>
                       </div>
@@ -225,88 +235,111 @@ export default async function BookingPage({
                   );
                 })}
               </ol>
-              <div className="mt-6 rounded-md bg-bone-50 p-4 text-[14px] leading-relaxed text-ink-700">
+              <div className="mt-6 rounded-xl bg-surface p-4 text-meta text-ink-700">
                 Every step also arrives by email. If anything is unclear,{" "}
-                <span className="font-medium text-ink">reply to that email</span>{" "}
+                <span className="font-medium text-ink">
+                  reply to that email
+                </span>{" "}
                 or use the WhatsApp button here.
               </div>
             </section>
 
-            <section aria-labelledby="voucher" className="rounded-xl border border-line bg-white p-6 sm:p-8">
-              <h2 id="voucher" className="text-[20px] font-bold text-ink">
+            <section
+              aria-labelledby="voucher"
+              className="rounded-2xl border border-line bg-sheet p-6 sm:p-8"
+            >
+              <h2 id="voucher" className="text-body font-semibold text-ink">
                 The trip
               </h2>
               <dl className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 <div>
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Experience
                   </dt>
-                  <dd className="mt-1 text-[15px] font-semibold text-ink">
-                    <Link href={`/experiences/${exp.slug}`} className="underline-offset-4 hover:underline">
+                  <dd className="mt-1 text-body font-semibold text-ink">
+                    <Link
+                      href={`/experiences/${exp.slug}`}
+                      className="underline-offset-4 hover:underline"
+                    >
                       {exp.title}
                     </Link>
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Operator
                   </dt>
-                  <dd className="mt-1 text-[15px] text-ink">{exp.operator.name}</dd>
+                  <dd className="mt-1 text-body text-ink">
+                    {exp.operator.name}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Date
                   </dt>
-                  <dd className="mt-1 flex items-center gap-2 text-[15px] text-ink">
-                    <CalendarDays className="h-4 w-4 text-ink-500" aria-hidden="true" />
+                  <dd className="mt-1 flex items-center gap-2 text-body text-ink">
+                    <CalendarDays
+                      className="h-4 w-4 text-ink-500"
+                      aria-hidden="true"
+                    />
                     {formatDate(booking.date)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Guests
                   </dt>
-                  <dd className="mt-1 flex items-center gap-2 text-[15px] text-ink">
-                    <Users className="h-4 w-4 text-ink-500" aria-hidden="true" />
+                  <dd className="mt-1 flex items-center gap-2 text-body text-ink">
+                    <Users
+                      className="h-4 w-4 text-ink-500"
+                      aria-hidden="true"
+                    />
                     {booking.guests}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Duration
                   </dt>
-                  <dd className="mt-1 flex items-center gap-2 text-[15px] text-ink">
-                    <Clock3 className="h-4 w-4 text-ink-500" aria-hidden="true" />
+                  <dd className="mt-1 flex items-center gap-2 text-body text-ink">
+                    <Clock3
+                      className="h-4 w-4 text-ink-500"
+                      aria-hidden="true"
+                    />
                     {formatDuration(exp.durationMinutes)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Meeting point
                   </dt>
-                  <dd className="mt-1 flex items-start gap-2 text-[15px] text-ink">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
+                  <dd className="mt-1 flex items-start gap-2 text-body text-ink">
+                    <MapPin
+                      className="mt-0.5 h-4 w-4 shrink-0 text-ink-500"
+                      aria-hidden="true"
+                    />
                     {exp.meetingPoint}
                   </dd>
                 </div>
                 <div className="sm:col-span-2 border-t border-line pt-4">
-                  <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                  <dt className="text-meta text-ink-500">
                     Total (set at confirmation)
                   </dt>
-                  <dd className="mt-1 text-[20px] font-bold text-ink tabular">
+                  <dd className="mt-1 text-body font-semibold text-ink tabular">
                     {formatPrice(booking.totalPriceMinor, booking.currency)}
-                    <span className="ml-2 text-[13px] font-normal text-ink-500">
-                      estimate for {booking.guests} {booking.guests === 1 ? "guest" : "guests"}
+                    <span className="ml-2 text-meta font-normal text-ink-500">
+                      estimate for {booking.guests}{" "}
+                      {booking.guests === 1 ? "guest" : "guests"}
                     </span>
                   </dd>
                 </div>
               </dl>
               {booking.notes && (
-                <div className="mt-5 rounded-md bg-bone-50 p-4">
-                  <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                <div className="mt-5 rounded-xl bg-surface p-4">
+                  <p className="text-meta font-medium text-ink-500">
                     Your notes
                   </p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-ink-700">
+                  <p className="mt-1 text-meta text-ink-700">
                     {booking.notes}
                   </p>
                 </div>
@@ -315,9 +348,11 @@ export default async function BookingPage({
           </div>
 
           <aside className="space-y-5">
-            <div className="rounded-xl border border-line bg-white p-6">
-              <h2 className="text-[18px] font-bold text-ink">Talk to a human</h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
+            <div className="rounded-2xl border border-line bg-sheet p-6">
+              <h2 className="text-body font-semibold text-ink">
+                Talk to a human
+              </h2>
+              <p className="mt-2 text-meta text-ink-700">
                 The operator and the Guidr team are one WhatsApp message away.
                 Quote reference {booking.ref}.
               </p>
@@ -340,16 +375,15 @@ export default async function BookingPage({
               </div>
             </div>
 
-            <div className="rounded-xl border border-line bg-bone-50 p-6">
-              <h2 className="text-[18px] font-bold text-ink">
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <h2 className="text-body font-semibold text-ink">
                 How payment works
               </h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
+              <p className="mt-2 text-meta text-ink-700">
                 While we launch, you pay the operator directly after they
                 confirm: by bank transfer with a proof-of-payment upload, or
-                through their own payment link. At launch, payment runs
-                through Guidr and the operator's share is settled after the
-                trip.
+                through their own payment link. At launch, payment runs through
+                Guidr and the operator&apos;s share is settled after the trip.
               </p>
             </div>
           </aside>

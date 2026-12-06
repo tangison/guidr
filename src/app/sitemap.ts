@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllDestinations, getAllExperiences } from "@/lib/data";
 
-const BASE = "https://getguidr.com";
+const BASE = "https://guidr.tangison.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [destinations, experiences] = await Promise.all([

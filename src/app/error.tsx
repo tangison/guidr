@@ -12,19 +12,18 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="bg-bone-50">
+    <div className="bg-paper">
       <div className="mx-auto flex max-w-[720px] flex-col items-center px-5 py-24 text-center lg:py-32">
         <FootprintTrail className="h-9" color="var(--line-strong)" />
-        <p className="eyebrow mt-8 text-terracotta-700">500</p>
-        <h1 className="mt-2 text-[32px] leading-[38px] sm:text-[44px] sm:leading-[50px] font-bold tracking-[-0.02em] text-ink">
+        <h1 className="font-display mt-8 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-ink">
           Something broke on our side.
         </h1>
-        <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-ink-700">
+        <p className="mt-4 max-w-[46ch] text-body text-ink-700">
           The page hit an error we did not expect. Your booking requests and
           data are safe. Try again below, or reach us on WhatsApp and a human
           will sort it out.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={reset}
             className="btn btn-primary btn-lg"
@@ -33,21 +32,21 @@ export default function Error({
           </button>
           <Link
             href="/"
-            className="btn btn-outline btn-lg"
+            className="text-meta font-medium text-ink underline underline-offset-4 hover:text-terracotta-700"
           >
             Back to the home page
           </Link>
         </div>
-        <div className="mt-12 flex flex-wrap justify-center gap-2.5">
+        <div className="mt-10 flex flex-wrap justify-center gap-5 text-meta">
           {[
             { href: "/destinations", label: "Destinations" },
             { href: "/experiences", label: "All experiences" },
-            { href: "/planner", label: "AI planner" },
+            { href: "/planner", label: "Trip planner" },
           ].map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="btn btn-outline btn-md !font-medium"
+              className="font-medium text-ink-700 underline underline-offset-4 hover:text-ink"
             >
               {l.label}
             </Link>
@@ -57,7 +56,7 @@ export default function Error({
           <WhatsAppButton message="Hi Guidr, I hit an error on the site and need help." />
         </div>
         {error.digest && (
-          <p className="mt-10 text-[13px] text-ink-500">
+          <p className="mt-10 text-meta text-ink-500 tabular">
             Reference: {error.digest}
           </p>
         )}

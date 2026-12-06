@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { GuidrLockup, FootprintTrail, FootprintIcon } from "@/components/site/logo";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import {
+  ScrollRevealClip,
+  ScrollStaggerGrid,
+} from "@/components/site/scroll-choreography";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -12,40 +17,77 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-white">
-      <div className="mx-auto max-w-[900px] px-5 lg:px-8 py-12 lg:py-24">
-        <p className="eyebrow text-terracotta-700">About</p>
-        <h1 className="mt-2 text-[32px] leading-[38px] sm:text-[52px] sm:leading-[58px] font-bold tracking-[-0.02em] text-ink">
+    <div className="bg-paper">
+      <div className="mx-auto max-w-[920px] px-5 lg:px-10 py-14 lg:py-24">
+        <h1 className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.04] text-ink">
           The friendly local alternative.
         </h1>
 
-        <div className="mt-8 space-y-6 text-[17px] leading-[28px] text-ink-700">
+        <div className="mt-8 space-y-6 text-body text-ink-700">
           <p>
             Global booking sites make Namibia look like a warehouse of
-            activities: same filters, same stock photos, a 20 percent markup
-            and a support queue in another hemisphere. Travellers deserve
-            better, and so do the operators who actually run the trips.
+            activities: same filters, same stock photos, a 20 percent markup and
+            a support queue in another hemisphere. Travellers deserve better,
+            and so do the operators who actually run the trips.
           </p>
           <p>
-            Guidr is a marketplace for guided tours and activities built the
-            way a local would build it. Curated operators instead of an open
-            flood. WhatsApp instead of ticket queues. The operator's own
-            price, paid directly to the operator, instead of a middleman
-            markup. And an AI planner that only recommends trips that exist,
-            at prices that are real.
+            Guidr is a marketplace for guided tours and activities built the way
+            a local would build it. Curated operators instead of an open flood.
+            WhatsApp instead of ticket queues. The operator&apos;s own price,
+            paid directly to the operator, instead of a middleman markup. And an
+            AI planner that only recommends trips that exist, at prices that are
+            real.
           </p>
           <p>
-            We launch where we live: the coast: Swakopmund and Walvis Bay.
+            We launch where we live: on the coast in Swakopmund and Walvis Bay.
             From there, inland: Sossusvlei, Etosha, Damaraland, Fish River,
-            Spitzkoppe. Every operator is approved by a human, every listing
-            is reviewed before it goes live, and every review is tied to a
+            Spitzkoppe. Every operator is approved by a human, every listing is
+            reviewed before it goes live, and every review is tied to a
             completed booking.
           </p>
         </div>
 
-        <FootprintTrail className="my-12 h-9" color="var(--sand)" />
+        <ScrollRevealClip className="mt-10">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface">
+            <Image
+              src="/images/generated/demo_guide_field_briefing_1796517600140.jpg"
+              alt="Namibian field guide planning desert tracks across a Land Cruiser hood at sunrise."
+              fill
+              priority
+              sizes="(max-width: 960px) 100vw, 920px"
+              className="object-cover"
+            />
+          </div>
+        </ScrollRevealClip>
 
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <ScrollRevealClip delay={0.05}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
+              <Image
+                src="/images/generated/demo_sesriem_canyon_1796517599462.jpg"
+                alt="Late-afternoon light grazing layered conglomerate cliffs inside Sesriem Canyon."
+                fill
+                sizes="(max-width: 640px) 100vw, 460px"
+                className="object-cover"
+              />
+            </div>
+          </ScrollRevealClip>
+          <ScrollRevealClip delay={0.12}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
+              <Image
+                src="/images/generated/demo_twyfelfontein_rockart_1796517599942.jpg"
+                alt="Ancient San giraffe rock engravings etched into sandstone slabs at Twyfelfontein."
+                fill
+                sizes="(max-width: 640px) 100vw, 460px"
+                className="object-cover"
+              />
+            </div>
+          </ScrollRevealClip>
+        </div>
+
+        <FootprintTrail className="my-12 h-9" color="var(--orange)" />
+
+        <ScrollStaggerGrid className="grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
           {[
             {
               title: "Honest data",
@@ -61,48 +103,62 @@ export default function AboutPage() {
             },
           ].map((v) => (
             <div key={v.title}>
-              <h2 className="flex items-center gap-2 text-[18px] font-semibold text-ink">
-                <FootprintIcon className="h-4 w-auto" color="var(--terracotta)" />
+              <h2 className="flex items-center gap-2 text-body font-semibold text-ink">
+                <FootprintIcon className="h-4 w-auto" color="var(--orange)" />
                 {v.title}
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{v.text}</p>
+              <p className="mt-2 text-body text-ink-700">
+                {v.text}
+              </p>
             </div>
           ))}
-        </div>
+        </ScrollStaggerGrid>
 
         {/* Contact */}
-        <section id="contact" aria-labelledby="contact" className="mt-16 rounded-xl bg-bone p-8 sm:p-10">
-          <h2 id="contact" className="text-[24px] font-bold text-ink">
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="mt-16 rounded-2xl border border-line bg-surface p-8 sm:p-10"
+        >
+          <h2 id="contact-heading" className="font-display text-heading text-ink">
             Talk to us
           </h2>
-          <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-ink-700">
+          <p className="mt-2 max-w-[60ch] text-body text-ink-700">
             WhatsApp is fastest. Email works too. We answer in the daytime,
             Windhoek time, and usually much faster.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-5">
             <WhatsAppButton message="Hi Guidr, I have a question." size="lg" />
             <Link
               href="mailto:hello@getguidr.com"
-              className="btn btn-outline btn-lg"
+              className="text-meta font-medium text-ink underline underline-offset-4 hover:text-terracotta-700"
             >
               hello@getguidr.com
             </Link>
           </div>
-          <dl className="mt-8 grid gap-4 text-[15px] sm:grid-cols-2">
+          <dl className="mt-8 grid gap-4 border-t border-line pt-6 text-body sm:grid-cols-2">
             <div>
-              <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">Domain</dt>
+              <dt className="text-meta text-ink-500">
+                Domain
+              </dt>
               <dd className="mt-1 text-ink">getguidr.com</dd>
             </div>
             <div>
-              <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">Based</dt>
+              <dt className="text-meta text-ink-500">
+                Based
+              </dt>
               <dd className="mt-1 text-ink">Swakopmund, Namibia</dd>
             </div>
             <div>
-              <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">For operators</dt>
+              <dt className="text-meta text-ink-500">
+                For operators
+              </dt>
               <dd className="mt-1 text-ink">operators@getguidr.com</dd>
             </div>
             <div>
-              <dt className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-500">Press and brand</dt>
+              <dt className="text-meta text-ink-500">
+                Press and brand
+              </dt>
               <dd className="mt-1 text-ink">press@getguidr.com</dd>
             </div>
           </dl>
@@ -110,14 +166,14 @@ export default function AboutPage() {
 
         {/* Credits */}
         <div className="mt-12 flex flex-col items-start gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <GuidrLockup className="h-14 w-auto" />
-          <p className="text-[13px] text-ink-500">
+          <GuidrLockup className="h-14 w-auto" color="#110808" accent="#FF7700" />
+          <p className="text-meta text-ink-500">
             Built by{" "}
             <a
               href="https://studio.tangison.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-ink-700 underline underline-offset-4 hover:text-ink"
+              className="font-medium text-ink underline underline-offset-4 hover:text-terracotta-700"
             >
               Tangison Studio
             </a>

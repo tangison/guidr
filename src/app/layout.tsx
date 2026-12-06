@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://getguidr.com"),
+  metadataBase: new URL("https://guidr.tangison.com"),
   title: {
     default: "Guidr: Guided tours and activities in Namibia",
     template: "%s · Guidr",
@@ -37,7 +44,7 @@ export const metadata: Metadata = {
     title: "Guidr: Guided tours and activities in Namibia",
     description:
       "Guided Namibia tours from local operators. Honest prices, WhatsApp-first booking. Launching at the coast: Swakopmund and Walvis Bay.",
-    url: "https://getguidr.com",
+    url: "https://guidr.tangison.com",
     siteName: "Guidr",
     type: "website",
     locale: "en_NA",
@@ -46,7 +53,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Guidr: Namibia, guided properly. Curated local operators, honest prices, WhatsApp-first booking.",
+        alt: "Guidr: Namibia, guided without the middleman.",
       },
     ],
   },
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ECEAE6",
+  themeColor: "#08080A",
   width: "device-width",
   initialScale: 1,
 };
@@ -73,16 +80,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${poppins.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col overflow-x-clip`}
+        className={`${outfit.variable} ${jakarta.variable} font-sans antialiased bg-paper text-ink min-h-screen flex flex-col overflow-x-hidden`}
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-3 focus:left-3 focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-md"
+          className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:top-3 focus:left-3 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded-lg"
         >
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="flex-1">
+        <main id="main" className="flex-1 overflow-x-hidden w-full max-w-full">
           {children}
         </main>
         <SiteFooter />

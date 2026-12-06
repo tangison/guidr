@@ -39,11 +39,11 @@ export function RatingBadge({
 }) {
   if (count === 0) {
     return (
-      <span className="text-[14px] text-ink-500">New listing, no reviews yet</span>
+      <span className="text-meta text-ink-500">New listing, no reviews yet</span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-2 text-[14px]">
+    <span className="inline-flex items-center gap-2 text-meta">
       <ReviewStars rating={rating} />
       <span className="font-semibold text-ink tabular">{rating.toFixed(1)}</span>
       <span className="text-ink-500 tabular">

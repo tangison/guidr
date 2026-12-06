@@ -8,6 +8,8 @@ examples
 download
 mini-services
 .claude
+.aistudio
+src/assets
 .env
 .env.local
 .env.*.local
